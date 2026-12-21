@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Private configuration
+.env
+wifi_config.py
+secrets.py
+passwords.txt
+*_cred.json
+
+# ESP32 private development files
+/airpet_*.py
+
+# Local sensor records
+data/
+
+# Editor and system files
+.vscode/
+Thumbs.db
+.DS_Store
