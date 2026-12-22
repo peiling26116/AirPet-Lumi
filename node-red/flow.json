@@ -1,0 +1,574 @@
+[
+    {
+        "id": "4c07c0edc547dfcd",
+        "type": "tab",
+        "label": "AirPet",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "00ac9a224a618abc",
+        "type": "inject",
+        "z": "4c07c0edc547dfcd",
+        "name": "Sleep Test",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Sleep",
+        "payloadType": "str",
+        "x": 340,
+        "y": 280,
+        "wires": [
+            [
+                "6eafd27ea3b80c9b",
+                "72317ea17f9520e4"
+            ]
+        ]
+    },
+    {
+        "id": "6eafd27ea3b80c9b",
+        "type": "mqtt out",
+        "z": "4c07c0edc547dfcd",
+        "name": "AirPet Control",
+        "topic": "D1546599/aita/esp32/airpet/control",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0b427bc576d2fb09",
+        "x": 580,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "72317ea17f9520e4",
+        "type": "debug",
+        "z": "4c07c0edc547dfcd",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "9ef253b242a826eb",
+        "type": "debug",
+        "z": "4c07c0edc547dfcd",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "ac5768cc2a374a13",
+        "type": "mqtt in",
+        "z": "4c07c0edc547dfcd",
+        "name": "AirPet Control Monitor",
+        "topic": "D1546599/aita/esp32/airpet/control",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "0b427bc576d2fb09",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 260,
+        "y": 500,
+        "wires": [
+            [
+                "9ef253b242a826eb"
+            ]
+        ]
+    },
+    {
+        "id": "096ac304eb75ed3f",
+        "type": "inject",
+        "z": "4c07c0edc547dfcd",
+        "name": "Wake Test",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Wake",
+        "payloadType": "str",
+        "x": 340,
+        "y": 360,
+        "wires": [
+            [
+                "6eafd27ea3b80c9b",
+                "72317ea17f9520e4"
+            ]
+        ]
+    },
+    {
+        "id": "5d63c24b6754eaf0",
+        "type": "ui_template",
+        "z": "4c07c0edc547dfcd",
+        "group": "5c8afb4d32445a6a",
+        "name": "AirPet Virtual Pet",
+        "order": 1,
+        "width": "8",
+        "height": "11",
+        "format": "<div style=\"border-radius:20px;\n            padding:25px;\n            text-align:center;\n            color:#344B40;\n            transition:background-color 0.5s;\" ng-style=\"{'background-color':\n        mode === 'sleep' ? '#E5DFF2' :\n        colors[sensor.mood] || '#F1F4EC'}\">\n\n    <div style=\"font-size:32px;font-weight:bold;\">\n        AirPet Lumi\n    </div>\n\n    <div style=\"font-size:14px;\">\n        空氣有情緒，呼吸有溫度。\n    </div>\n\n    <div style=\"font-size:12px;\n                margin-top:15px;\">\n\n        {{mode === 'sleep' ? 'SLEEPING' :\n        mode === 'awake' ? 'AWAKE' : 'WAITING'}}\n\n    </div>\n\n    <div style=\"font-size:100px;padding:20px;\">\n\n        {{mode === 'sleep' ? '😴' :\n        faces[sensor.mood] || '🐾'}}\n\n    </div>\n\n    <div style=\"font-size:26px;font-weight:bold;\">\n\n        {{mode === 'sleep' ? 'Sleeping' :\n        sensor.mood || 'Waiting'}}\n\n    </div>\n\n    <div style=\"padding:10px;\">\n\n        {{mode === 'sleep' ?\n        'Lumi 正在睡覺，晚安！' :\n        words[sensor.mood] || '等待環境資料中...'}}\n\n    </div>\n\n    <div style=\"display:flex;\n                flex-wrap:wrap;\n                gap:8px;\n                margin-top:15px;\">\n\n        <div style=\"flex:1;\n                    min-width:80px;\n                    background:rgba(255,255,255,0.6);\n                    border-radius:15px;\n                    padding:12px;\">\n\n            <div>CO₂</div>\n\n            <div style=\"font-size:24px;font-weight:bold;\">\n                {{sensor.co2 == null ? '--' : sensor.co2}}\n            </div>\n\n            <div>ppm</div>\n\n        </div>\n\n        <div style=\"flex:1;\n                    min-width:80px;\n                    background:rgba(255,255,255,0.6);\n                    border-radius:15px;\n                    padding:12px;\">\n\n            <div>溫度</div>\n\n            <div style=\"font-size:24px;font-weight:bold;\">\n                {{sensor.temperature == null ? '--' :\n                (sensor.temperature | number:2)}}\n            </div>\n\n            <div>°C</div>\n\n        </div>\n\n        <div style=\"flex:1;\n                    min-width:80px;\n                    background:rgba(255,255,255,0.6);\n                    border-radius:15px;\n                    padding:12px;\">\n\n            <div>濕度</div>\n\n            <div style=\"font-size:24px;font-weight:bold;\">\n                {{sensor.humidity == null ? '--' :\n                (sensor.humidity | number:2)}}\n            </div>\n\n            <div>%</div>\n\n        </div>\n\n    </div>\n\n    <div style=\"font-size:12px;\n                margin-top:15px;\">\n\n        {{mode === 'sleep' ?\n        '環境監測已暫停｜顯示最後一次紀錄' :\n        mode === 'awake' ?\n        '環境監測進行中' :\n        '等待裝置連線'}}\n\n    </div>\n\n</div>\n\n<script>\n    (function(scope) {\n\n    // 初始化寵物狀態與感測資料\n    scope.mode = \"waiting\";\n    scope.sensor = {};\n\n    // 四種心情表情\n    scope.faces = {\n        \"Happy\": \"😊\",\n        \"Tired\": \"🥱\",\n        \"Angry\": \"😡\",\n        \"Wet\": \"😢\"\n    };\n\n    // 四種心情背景顏色\n    scope.colors = {\n        \"Happy\": \"#DCE9D5\",\n        \"Tired\": \"#FFF0C2\",\n        \"Angry\": \"#F5D0CE\",\n        \"Wet\": \"#D5E5F5\"\n    };\n\n    // 四種心情對應文字\n    scope.words = {\n        \"Happy\": \"今天的空氣好舒服呀！\",\n        \"Tired\": \"有點睏了，可以開窗嗎？\",\n        \"Angry\": \"空氣太悶啦！快通風！\",\n        \"Wet\": \"好潮濕，不太舒服。\"\n    };\n\n    // 監聽 Node-RED 傳入的訊息\n    scope.$watch(\"msg\", function(msg) {\n\n        if (!msg || !msg.payload) {\n            return;\n        }\n\n        var data = msg.payload;\n\n        // 處理睡覺與起床狀態\n        if (data.mode === \"sleep\") {\n\n            scope.mode = \"sleep\";\n\n        } else if (data.mode === \"awake\") {\n\n            scope.mode = \"awake\";\n\n        }\n\n        // 處理環境監測資料\n        if (data.co2 !== undefined) {\n\n            scope.sensor = data;\n            scope.mode = \"awake\";\n\n        }\n\n    });\n\n})(scope);\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1150,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f4f8f40ce902a39e",
+        "type": "mqtt in",
+        "z": "4c07c0edc547dfcd",
+        "name": "AirPet Sensor Data",
+        "topic": "D1546599/aita/esp32/airpet",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "0b427bc576d2fb09",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 610,
+        "y": 600,
+        "wires": [
+            [
+                "d06dc868a1ebc850"
+            ]
+        ]
+    },
+    {
+        "id": "d06dc868a1ebc850",
+        "type": "json",
+        "z": "4c07c0edc547dfcd",
+        "name": "AirPet JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 830,
+        "y": 600,
+        "wires": [
+            [
+                "5d63c24b6754eaf0",
+                "d32a8e4c70225d53",
+                "f60ece8875923876",
+                "ba4c83a7ea663bf3",
+                "c62df97df5b3dcd5"
+            ]
+        ]
+    },
+    {
+        "id": "d32a8e4c70225d53",
+        "type": "debug",
+        "z": "4c07c0edc547dfcd",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "33e8bd233b134a03",
+        "type": "mqtt in",
+        "z": "4c07c0edc547dfcd",
+        "name": "AirPet Status",
+        "topic": "D1546599/aita/esp32/airpet/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "0b427bc576d2fb09",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 610,
+        "y": 660,
+        "wires": [
+            [
+                "f7d8f1f11b651881"
+            ]
+        ]
+    },
+    {
+        "id": "f7d8f1f11b651881",
+        "type": "json",
+        "z": "4c07c0edc547dfcd",
+        "name": "Status JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 830,
+        "y": 660,
+        "wires": [
+            [
+                "5d63c24b6754eaf0"
+            ]
+        ]
+    },
+    {
+        "id": "10e1d5727198354f",
+        "type": "ui_button",
+        "z": "4c07c0edc547dfcd",
+        "name": "Sleep Button",
+        "group": "5c8afb4d32445a6a",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "label": "睡覺 Sleep",
+        "tooltip": "",
+        "color": "#FFFFFF",
+        "bgcolor": "#9690B8",
+        "className": "",
+        "icon": "fa-moon-o",
+        "payload": "sleep",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 160,
+        "wires": [
+            [
+                "6eafd27ea3b80c9b"
+            ]
+        ]
+    },
+    {
+        "id": "a586d948f52d884e",
+        "type": "ui_button",
+        "z": "4c07c0edc547dfcd",
+        "name": "Wake Button",
+        "group": "5c8afb4d32445a6a",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "label": "起床 Wake",
+        "tooltip": "",
+        "color": "#FFFFFF",
+        "bgcolor": "#83A68C",
+        "className": "",
+        "icon": "fa-sun-o",
+        "payload": "wake",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 370,
+        "y": 220,
+        "wires": [
+            [
+                "6eafd27ea3b80c9b"
+            ]
+        ]
+    },
+    {
+        "id": "f60ece8875923876",
+        "type": "function",
+        "z": "4c07c0edc547dfcd",
+        "name": "CO2",
+        "func": "msg.payload = Number(msg.payload.co2);\nmsg.topic = \"CO2\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 480,
+        "wires": [
+            [
+                "9ff34a4271c2fb9e"
+            ]
+        ]
+    },
+    {
+        "id": "9ff34a4271c2fb9e",
+        "type": "ui_chart",
+        "z": "4c07c0edc547dfcd",
+        "name": "CO2 Chart",
+        "group": "a07129f9b566f0b2",
+        "order": 0,
+        "width": "10",
+        "height": "5",
+        "label": "CO₂ 濃度（ppm）",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#d9a441",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1250,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c62df97df5b3dcd5",
+        "type": "function",
+        "z": "4c07c0edc547dfcd",
+        "name": "Temperature",
+        "func": "msg.payload = Number(msg.payload.temperature);\nmsg.topic = \"Temperature\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 420,
+        "wires": [
+            [
+                "4601a25adda584fe"
+            ]
+        ]
+    },
+    {
+        "id": "4601a25adda584fe",
+        "type": "ui_chart",
+        "z": "4c07c0edc547dfcd",
+        "name": "Temperature Chart",
+        "group": "a07129f9b566f0b2",
+        "order": 0,
+        "width": "10",
+        "height": "5",
+        "label": "溫度（°C）",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#d95c5c",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1270,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ba4c83a7ea663bf3",
+        "type": "function",
+        "z": "4c07c0edc547dfcd",
+        "name": "Humidity",
+        "func": "msg.payload = Number(msg.payload.humidity);\nmsg.topic = \"Humidity\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 360,
+        "wires": [
+            [
+                "321a8ea0720672c1"
+            ]
+        ]
+    },
+    {
+        "id": "321a8ea0720672c1",
+        "type": "ui_chart",
+        "z": "4c07c0edc547dfcd",
+        "name": "Humidity Chart",
+        "group": "a07129f9b566f0b2",
+        "order": 0,
+        "width": "10",
+        "height": "5",
+        "label": "濕度（%）",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#648dbb",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1260,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0b427bc576d2fb09",
+        "type": "mqtt-broker",
+        "name": "AirPet Local Broker",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "D1546599_nodered",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "5c8afb4d32445a6a",
+        "type": "ui_group",
+        "name": "電子寵物",
+        "tab": "cf0e0e3560a4a0f0",
+        "order": 1,
+        "disp": true,
+        "width": "8",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a07129f9b566f0b2",
+        "type": "ui_group",
+        "name": "即時環境監測",
+        "tab": "cf0e0e3560a4a0f0",
+        "order": 2,
+        "disp": true,
+        "width": "10",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cf0e0e3560a4a0f0",
+        "type": "ui_tab",
+        "name": "AirPet",
+        "icon": "pets",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "366ad707c209e229",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
