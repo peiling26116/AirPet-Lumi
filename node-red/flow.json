@@ -1,6 +1,6 @@
 [
     {
-        "id": "4c07c0edc547dfcd",
+        "id": "329691cf89026e80",
         "type": "tab",
         "label": "AirPet",
         "disabled": false,
@@ -8,9 +8,9 @@
         "env": []
     },
     {
-        "id": "00ac9a224a618abc",
+        "id": "83d19cdedf52c099",
         "type": "inject",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Sleep Test",
         "props": [
             {
@@ -32,15 +32,15 @@
         "y": 280,
         "wires": [
             [
-                "6eafd27ea3b80c9b",
-                "72317ea17f9520e4"
+                "78ac99c561906ebe",
+                "bee082728157cc43"
             ]
         ]
     },
     {
-        "id": "6eafd27ea3b80c9b",
+        "id": "78ac99c561906ebe",
         "type": "mqtt out",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "AirPet Control",
         "topic": "D1546599/aita/esp32/airpet/control",
         "qos": "0",
@@ -56,9 +56,9 @@
         "wires": []
     },
     {
-        "id": "72317ea17f9520e4",
+        "id": "bee082728157cc43",
         "type": "debug",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "debug 2",
         "active": true,
         "tosidebar": true,
@@ -72,9 +72,9 @@
         "wires": []
     },
     {
-        "id": "9ef253b242a826eb",
+        "id": "1970afcbdf60ab9e",
         "type": "debug",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "debug 3",
         "active": true,
         "tosidebar": true,
@@ -88,9 +88,9 @@
         "wires": []
     },
     {
-        "id": "ac5768cc2a374a13",
+        "id": "fe1d4cfd7d50438a",
         "type": "mqtt in",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "AirPet Control Monitor",
         "topic": "D1546599/aita/esp32/airpet/control",
         "qos": "0",
@@ -104,14 +104,14 @@
         "y": 500,
         "wires": [
             [
-                "9ef253b242a826eb"
+                "1970afcbdf60ab9e"
             ]
         ]
     },
     {
-        "id": "096ac304eb75ed3f",
+        "id": "8f05d2239a1bc180",
         "type": "inject",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Wake Test",
         "props": [
             {
@@ -133,15 +133,15 @@
         "y": 360,
         "wires": [
             [
-                "6eafd27ea3b80c9b",
-                "72317ea17f9520e4"
+                "78ac99c561906ebe",
+                "bee082728157cc43"
             ]
         ]
     },
     {
-        "id": "5d63c24b6754eaf0",
+        "id": "fb393eedc490f032",
         "type": "ui_template",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "group": "5c8afb4d32445a6a",
         "name": "AirPet Virtual Pet",
         "order": 1,
@@ -160,9 +160,9 @@
         ]
     },
     {
-        "id": "f4f8f40ce902a39e",
+        "id": "fe8a258e971b7754",
         "type": "mqtt in",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "AirPet Sensor Data",
         "topic": "D1546599/aita/esp32/airpet",
         "qos": "0",
@@ -176,14 +176,14 @@
         "y": 600,
         "wires": [
             [
-                "d06dc868a1ebc850"
+                "6d54e9682953c1de"
             ]
         ]
     },
     {
-        "id": "d06dc868a1ebc850",
+        "id": "6d54e9682953c1de",
         "type": "json",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "AirPet JSON",
         "property": "payload",
         "action": "obj",
@@ -192,18 +192,18 @@
         "y": 600,
         "wires": [
             [
-                "5d63c24b6754eaf0",
-                "d32a8e4c70225d53",
-                "f60ece8875923876",
-                "ba4c83a7ea663bf3",
-                "c62df97df5b3dcd5"
+                "fb393eedc490f032",
+                "1b1a9f12352aa76d",
+                "3e10087d5878f89a",
+                "aa783560f20b61a8",
+                "28e457ad7fb01469"
             ]
         ]
     },
     {
-        "id": "d32a8e4c70225d53",
+        "id": "1b1a9f12352aa76d",
         "type": "debug",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "debug 4",
         "active": true,
         "tosidebar": true,
@@ -217,9 +217,9 @@
         "wires": []
     },
     {
-        "id": "33e8bd233b134a03",
+        "id": "eae0895569060ae0",
         "type": "mqtt in",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "AirPet Status",
         "topic": "D1546599/aita/esp32/airpet/status",
         "qos": "0",
@@ -233,14 +233,14 @@
         "y": 660,
         "wires": [
             [
-                "f7d8f1f11b651881"
+                "fa1a32d3741a8aeb"
             ]
         ]
     },
     {
-        "id": "f7d8f1f11b651881",
+        "id": "fa1a32d3741a8aeb",
         "type": "json",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Status JSON",
         "property": "payload",
         "action": "obj",
@@ -249,14 +249,14 @@
         "y": 660,
         "wires": [
             [
-                "5d63c24b6754eaf0"
+                "fb393eedc490f032"
             ]
         ]
     },
     {
-        "id": "10e1d5727198354f",
+        "id": "bcfbe072d400ce55",
         "type": "ui_button",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Sleep Button",
         "group": "5c8afb4d32445a6a",
         "order": 2,
@@ -277,14 +277,14 @@
         "y": 160,
         "wires": [
             [
-                "6eafd27ea3b80c9b"
+                "78ac99c561906ebe"
             ]
         ]
     },
     {
-        "id": "a586d948f52d884e",
+        "id": "506054019e9663c5",
         "type": "ui_button",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Wake Button",
         "group": "5c8afb4d32445a6a",
         "order": 3,
@@ -305,14 +305,14 @@
         "y": 220,
         "wires": [
             [
-                "6eafd27ea3b80c9b"
+                "78ac99c561906ebe"
             ]
         ]
     },
     {
-        "id": "f60ece8875923876",
+        "id": "3e10087d5878f89a",
         "type": "function",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "CO2",
         "func": "msg.payload = Number(msg.payload.co2);\nmsg.topic = \"CO2\";\n\nreturn msg;",
         "outputs": 1,
@@ -325,19 +325,19 @@
         "y": 480,
         "wires": [
             [
-                "9ff34a4271c2fb9e"
+                "992be76918c3ab61"
             ]
         ]
     },
     {
-        "id": "9ff34a4271c2fb9e",
+        "id": "992be76918c3ab61",
         "type": "ui_chart",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "CO2 Chart",
         "group": "a07129f9b566f0b2",
         "order": 0,
         "width": "10",
-        "height": "5",
+        "height": "4",
         "label": "CO₂ 濃度（ppm）",
         "chartType": "line",
         "legend": "false",
@@ -374,9 +374,9 @@
         ]
     },
     {
-        "id": "c62df97df5b3dcd5",
+        "id": "28e457ad7fb01469",
         "type": "function",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Temperature",
         "func": "msg.payload = Number(msg.payload.temperature);\nmsg.topic = \"Temperature\";\n\nreturn msg;",
         "outputs": 1,
@@ -389,19 +389,19 @@
         "y": 420,
         "wires": [
             [
-                "4601a25adda584fe"
+                "f0207713f1ef2786"
             ]
         ]
     },
     {
-        "id": "4601a25adda584fe",
+        "id": "f0207713f1ef2786",
         "type": "ui_chart",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Temperature Chart",
         "group": "a07129f9b566f0b2",
         "order": 0,
         "width": "10",
-        "height": "5",
+        "height": "4",
         "label": "溫度（°C）",
         "chartType": "line",
         "legend": "false",
@@ -438,9 +438,9 @@
         ]
     },
     {
-        "id": "ba4c83a7ea663bf3",
+        "id": "aa783560f20b61a8",
         "type": "function",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Humidity",
         "func": "msg.payload = Number(msg.payload.humidity);\nmsg.topic = \"Humidity\";\n\nreturn msg;",
         "outputs": 1,
@@ -453,19 +453,19 @@
         "y": 360,
         "wires": [
             [
-                "321a8ea0720672c1"
+                "78aea867c8ed3b2e"
             ]
         ]
     },
     {
-        "id": "321a8ea0720672c1",
+        "id": "78aea867c8ed3b2e",
         "type": "ui_chart",
-        "z": "4c07c0edc547dfcd",
+        "z": "329691cf89026e80",
         "name": "Humidity Chart",
         "group": "a07129f9b566f0b2",
         "order": 0,
         "width": "10",
-        "height": "5",
+        "height": "4",
         "label": "濕度（%）",
         "chartType": "line",
         "legend": "false",
@@ -564,7 +564,7 @@
         "hidden": false
     },
     {
-        "id": "366ad707c209e229",
+        "id": "d638895ba0f3baf9",
         "type": "global-config",
         "env": [],
         "modules": {
